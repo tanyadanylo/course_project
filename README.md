@@ -65,22 +65,6 @@ scripts/test.sh
 
 Модульні тести лежать у `src/drone_navigation/test/` і не потребують Gazebo. Звіт про покриття коду зберігається в `results/coverage.txt`.
 
-## Архітектура
-
-![Структурна схема системи](docs/figures/structure.png)
-
-Код пакета `src/drone_navigation/drone_navigation/` поділено на три шари:
-
-| Шар | Призначення |
-|---|---|
-| `core/` | карта, планування A*, згладжування шляху, виконання шляху, безпека, метрики, журнал (без ROS, тестується окремо) |
-| `mission/` | машина станів місії: один клас-обробник на кожен стан (без ROS) |
-| `ros/` | вузли ROS 2: місія, інтерфейс ArduPilot DDS, TF, керування перешкодами в Gazebo |
-
-Алгоритм планування підключається через абстрактний клас `PathPlanner` і фабрику `create_planner()`, тому його можна замінити параметром `algorithm` без змін у логіці місії.
-
-![Вузли та теми ROS 2](docs/figures/nodes.png)
-
 ## Джерела
 
 - ArduPilot ROS 2 / DDS — https://ardupilot.org/dev/docs/ros2.html
