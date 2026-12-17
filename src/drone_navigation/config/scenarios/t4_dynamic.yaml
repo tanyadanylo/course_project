@@ -1,0 +1,9 @@
+# T4: obstacle created at a random point of the current path ahead of the
+# drone, 2-5 s after the drone starts the leg to P4. Set dynamic_x/dynamic_y
+# to use a position given by the supervisor instead of a random one.
+/**:
+  ros__parameters:
+    dynamic_enabled: true
+    dynamic_waypoint: 4
+    dynamic_delay_min: 2.0
+    dynamic_delay_max: 5.0

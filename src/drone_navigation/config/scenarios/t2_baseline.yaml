@@ -1,0 +1,4 @@
+# T2: full route without additional obstacles.
+/**:
+  ros__parameters:
+    check_only: false

@@ -1,0 +1,11 @@
+# Demonstration flight 2: static obstacle (T3) + dynamic obstacle (T4).
+/**:
+  ros__parameters:
+    wait_for_obstacles: true
+    static_enabled: true
+    static_x: [-2.6]
+    static_y: [6.2]
+    dynamic_enabled: true
+    dynamic_waypoint: 4
+    dynamic_delay_min: 2.0
+    dynamic_delay_max: 5.0

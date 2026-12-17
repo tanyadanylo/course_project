@@ -1,0 +1,63 @@
+# Variant 6: route R06, algorithm B (A*, diagonal heuristic, 8 neighbours,
+# w = 1.0), safety margin 0.5 m, speed limit 0.7 m/s, studied parameter -
+# path smoothing. Applies to every node of the package (/**).
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+    route_id: "R06"
+    # Offsets from the actual start position: x_t = x0 - dx, y_t = y0 - dy.
+    # R06 gives P5 = (4.0; 0.5): with the start at (0; 0) this point lies
+    # inside Wall_7 (x from -4.1 to -3.9). It is moved before the flight to
+    # dx = 4.7 (0.6 m from the wall, same corridor as P4); see the report.
+    route_dx: [5.2, 7.8, 8.2, 5.8, 4.7]
+    route_dy: [0.2, -0.1, 0.8, 1.4, 0.5]
+    waypoint_tolerance: 0.20
+
+    algorithm: "B"
+    connectivity: 8
+    heuristic: "diagonal"
+    heuristic_weight: 1.0
+
+    safety_margin: 0.5
+    check_margin: 0.3
+    allow_unknown: true
+    unknown_cost: 2.0
+    smoothing_mode: "until_stable"
+    # A control point closer to a wall than the margin is still flown to:
+    # the search starts from the nearest free cell within this radius.
+    goal_search_radius: 0.4
+
+    max_speed: 0.7
+    min_speed: 0.08
+    approach_gain: 0.8
+    lookahead: 0.35
+    corner_speed: 0.3
+
+    takeoff_altitude: 2.0
+    control_period: 0.1
+    settle_speed: 0.10
+    settle_time: 2.0
+    brake_time: 2.0
+    path_check_period: 0.5
+
+    stop_distance: 0.45
+    critical_distance: 0.25
+    stop_cone_deg: 35.0
+    obstacle_memory_range: 6.0
+    max_pose_jump: 0.8
+
+    system_timeout: 180.0
+    service_timeout: 15.0
+    takeoff_timeout: 40.0
+    leg_timeout: 240.0
+    replan_timeout: 15.0
+    mission_timeout: 1200.0
+    landing_timeout: 60.0
+    pose_timeout: 1.0
+    scan_timeout: 2.0
+    map_timeout: 10.0
+
+    obstacle_size: 0.6
+    obstacle_height: 3.0
+    world_name: "maze"

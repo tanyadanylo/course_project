@@ -1,0 +1,9 @@
+# T3: static obstacle created before takeoff, on the leg to P1 (map frame).
+# Checked by the obstacle manager: not on a wall, on the planned route, away
+# from the start and control points, a passage remains.
+/**:
+  ros__parameters:
+    wait_for_obstacles: true
+    static_enabled: true
+    static_x: [-2.6]
+    static_y: [6.2]

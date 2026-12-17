@@ -1,0 +1,4 @@
+# T1: start all components and check topics, services, TF and map. No flight.
+/**:
+  ros__parameters:
+    check_only: true

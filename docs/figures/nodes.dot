@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"]; edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  subgraph cluster_sim { label="Симуляція (scripts/run_scenario.sh)"; style="rounded,dashed"; color="#999999";
+    gz [label="Gazebo Sim\nсвіт iris_maze_lab2.sdf\nLiDAR course_lidar", fillcolor="#fff4e0", color="#c98a1a"];
+    sitl [label="ArduPilot SITL\n(arducopter, JSON, DDS)", fillcolor="#fff4e0", color="#c98a1a"];
+    agent [label="MicroXRCEAgent\nudp 2019", fillcolor="#fff4e0", color="#c98a1a"];
+  }
+  bridge [label="ros_gz_bridge\nparameter_bridge"];
+  tf [label="tf_bridge_node"];
+  slam [label="slam_toolbox\n(async)"];
+  mission [label="mission_node\nmission manager • planner A*\npath follower • safety • logger", fillcolor="#e3f2e1", color="#3b8a3b"];
+  obst [label="obstacle_manager"];
+  rviz [label="RViz2"];
+  gz -> sitl [label="FDM JSON :9002", dir=both];
+  sitl -> agent [label="XRCE-DDS", dir=both];
+  agent -> mission [label="/ap/(v1/)status, pose/filtered,\ntwist/filtered"];
+  mission -> agent [label="/ap/(v1/)cmd_vel\nсервіси prearm_check, mode_switch,\narm_motors, experimental/takeoff"];
+  agent -> tf [label="/ap/(v1/)pose/filtered"];
+  gz -> bridge [label="/course/lidar, /clock"];
+  bridge -> slam [label="/scan"]; bridge -> mission [label="/scan, /clock"];
+  tf -> slam [label="TF odom→base_link→lidar"];
+  slam -> mission [label="/map, TF map→odom"];
+  mission -> obst [label="/mission/status, /planned_path"];
+  slam -> obst [label="/map"];
+  obst -> gz [label="gz service /world/maze/create"];
+  obst -> mission [label="/obstacles/static_ready,\n/obstacles/events"];
+  mission -> rviz [label="/planned_path, /mission/trajectory,\n/mission/markers"];
+  slam -> rviz [label="/map"];
+}

@@ -1,0 +1,10 @@
+digraph A {
+  rankdir=TB; compound=true; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"]; edge [fontname="DejaVu Sans", fontsize=8, color="#666666"];
+  subgraph cluster_ros { label="ros/ — адаптери ROS 2"; style="rounded"; color="#4a6fa5";
+    MN [label="MissionNode"]; API [label="ArduPilotInterface\n(VehicleInterface)"]; OUT [label="RosMissionOutput\n(MissionOutput)"]; CONV [label="conversions"]; OMN [label="ObstacleManagerNode"]; TFB [label="TfBridgeNode"]; }
+  subgraph cluster_mission { label="mission/ — логіка місії (без ROS)"; style="rounded"; color="#3b8a3b";
+    SM [label="MissionStateMachine\n+ перевірки безпеки"]; CTX [label="MissionContext"]; H [label="StateHandler × 13\n(handlers/)"]; CFG [label="MissionConfig"]; }
+  subgraph cluster_core { label="core/ — алгоритми (без ROS)"; style="rounded"; color="#c98a1a";
+    PS [label="PathService"]; PL [label="PathPlanner\n← AStarPlanner, DijkstraPlanner\n(factory: A–D)"]; PG [label="PlanningGrid\n(відступ 0,5 м)"]; GM [label="GridMap"]; PP [label="path_processing\n(згладжування)"]; PF [label="PathFollower"]; MR [label="MissionRoute"]; SF [label="safety\n(LiDAR, watchdog,\nObstacleMemory)"]; ME [label="MissionMetrics,\nMissionLogger"]; OP [label="ObstaclePlacer,\nGazeboSpawner"]; }
+  MN -> SM; MN -> API; MN -> OUT; MN -> CONV; SM -> H; H -> CTX; CTX -> CFG; CTX -> PS; CTX -> PF; CTX -> MR; CTX -> SF; CTX -> ME; PS -> PL; PS -> PG; PS -> PP; PG -> GM; OMN -> OP; OP -> PS;
+}

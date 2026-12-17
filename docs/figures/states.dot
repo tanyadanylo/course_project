@@ -1,0 +1,16 @@
+digraph S {
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"]; edge [fontname="DejaVu Sans", fontsize=8];
+  W [label="WAITING_FOR_SYSTEM"]; P [label="PREARM_CHECK"]; G [label="SETTING_GUIDED"]; A [label="ARMING"]; T [label="TAKING_OFF"]; C [label="CLIMBING"];
+  PL [label="PLANNING", fillcolor="#e3f2e1", color="#3b8a3b"]; F [label="FOLLOWING", fillcolor="#e3f2e1", color="#3b8a3b"]; B [label="BRAKING", fillcolor="#fde8e8", color="#b04040"]; WR [label="WAYPOINT_REACHED", fillcolor="#e3f2e1", color="#3b8a3b"];
+  L [label="LANDING"]; EL [label="EMERGENCY_LANDING", fillcolor="#fde8e8", color="#b04040"]; WL [label="WAITING_FOR_LANDING"]; FIN [label="FINISHED", shape=doublecircle, fillcolor="#ffffff"]; ERR [label="ERROR", shape=doublecircle, fillcolor="#fde8e8", color="#b04040"];
+  W -> P [label="дані, сервіси, TF, карта"]; W -> FIN [label="T1 (check_only)"]; W -> ERR [label="тайм-аут"];
+  P -> G [label="pre-arm OK"]; G -> A [label="GUIDED"]; A -> T [label="armed"]; T -> C [label="takeoff OK"];
+  G -> ERR; A -> ERR [label="відмова"];
+  C -> PL [label="висота 2 м"]; C -> EL [label="тайм-аут зльоту"];
+  PL -> F [label="шлях знайдено"]; PL -> EL [label="немає шляху > 15 с"];
+  F -> WR [label="e ≤ 0,2 м"]; F -> B [label="шлях заблоковано /\nLiDAR < 0,45 м"]; F -> EL [label="тайм-аут ділянки"];
+  B -> PL [label="зупинка → перебудова"]; B -> EL [label="LiDAR < 0,25 м"];
+  WR -> PL [label="наступна точка"]; WR -> L [label="остання точка"];
+  L -> WL [label="LAND"]; EL -> WL [label="LAND"]; WL -> FIN [label="на землі"]; WL -> ERR [label="тайм-аут"];
+  {rank=same; PL; F; B}
+}
